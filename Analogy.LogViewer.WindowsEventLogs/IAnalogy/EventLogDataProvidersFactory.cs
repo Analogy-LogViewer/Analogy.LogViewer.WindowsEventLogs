@@ -80,7 +80,7 @@ namespace Analogy.LogViewer.WindowsEventLogs.IAnalogy
             //nop
         }
 
-        public async Task<IEnumerable<IAnalogyLogMessage>> Process(CancellationToken token, ILogMessageCreatedHandler messagesHandler)
+        public async Task<IEnumerable<IAnalogyLogMessage>> Process(ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             var now = DateTimeOffset.Now;
             ProcessingStarted?.Invoke(this, new AnalogyStartedProcessingArgs());
